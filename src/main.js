@@ -75,6 +75,7 @@ function arenaForViewport() {
 
 function setScreen(name) {
   els.app.dataset.screen = name;
+  if (name !== 'play') els.hudHint.textContent = '';
   els.attract.classList.toggle('is-hidden', name !== 'attract');
   els.result.classList.toggle('is-hidden', name !== 'result');
   els.board.classList.toggle('is-hidden', name !== 'board');
@@ -118,9 +119,10 @@ function renderBoard() {
   $('board-empty').classList.toggle('is-hidden', rows.length > 0);
   $('board-url').textContent = `${location.pathname}?screen=board`;
 
+  const newestId = state.lastEntry?.id || rows[0]?.id;
   rows.forEach((entry, index) => {
     const tr = document.createElement('tr');
-    if (state.lastEntry && entry.id === state.lastEntry.id) tr.className = 'is-latest';
+    if (entry.id === newestId) tr.className = 'is-latest';
     const tier = rankFor(entry.score);
     const cells = [
       `<td class="board__rank">${String(index + 1).padStart(2, '0')}</td>`,
@@ -432,7 +434,21 @@ function frame(now) {
     renderer.draw(idleView, dt, { showCrosshair: false });
   }
 
-  // Debug handle: lets the booth crew (or a judge) read the live session from the console.
+  /**
+ * Booth staff tools, reachable from the console: read the live session and add a
+ * corrected score (e.g. a run that ended when the laptop's lid closed).
+ */
+function submitScore({ name, score }) {
+  const value = Math.max(0, Math.round(Number(score) || 0));
+  const saved = board.submit({ name: name || 'STAFF', score: value, rank: rankFor(value).key });
+  state.lastEntry = saved.entry;
+  broadcast();
+  refreshChips();
+  if (state.mode === 'board') renderBoard();
+  return saved;
+}
+
+// Debug handle: lets the booth crew (or a judge) read the live session from the console.
 window.__updraft = {
   version: VERSION,
   get session() {
@@ -443,6 +459,13 @@ window.__updraft = {
   },
   board,
   state,
+  submitScore,
+  clearBoard() {
+    board.clear();
+    broadcast();
+    refreshChips();
+    renderBoard();
+  },
 };
 
 requestAnimationFrame(frame);
@@ -609,6 +632,20 @@ if (BOT) {
   state.mode = 'attract';
   setTimeout(startGame, 400);
 }
+/**
+ * Booth staff tools, reachable from the console: read the live session and add a
+ * corrected score (e.g. a run that ended when the laptop's lid closed).
+ */
+function submitScore({ name, score }) {
+  const value = Math.max(0, Math.round(Number(score) || 0));
+  const saved = board.submit({ name: name || 'STAFF', score: value, rank: rankFor(value).key });
+  state.lastEntry = saved.entry;
+  broadcast();
+  refreshChips();
+  if (state.mode === 'board') renderBoard();
+  return saved;
+}
+
 // Debug handle: lets the booth crew (or a judge) read the live session from the console.
 window.__updraft = {
   version: VERSION,
@@ -620,6 +657,13 @@ window.__updraft = {
   },
   board,
   state,
+  submitScore,
+  clearBoard() {
+    board.clear();
+    broadcast();
+    refreshChips();
+    renderBoard();
+  },
 };
 
 requestAnimationFrame(frame);

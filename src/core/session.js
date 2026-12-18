@@ -211,7 +211,7 @@ export class Session {
       phases: this.stats.map((stat) => ({
         id: stat.id,
         label: stat.label,
-        score: Math.round(stat.score || 0),
+        score: Math.max(0, Math.round(stat.score || 0)),
         hits: stat.hits,
         misses: stat.misses,
         accuracy: stat.accuracy || 0,
