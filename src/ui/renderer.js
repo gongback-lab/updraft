@@ -408,15 +408,15 @@ export class Renderer {
     const tint = surge ? COLORS.magenta : COLORS.green;
 
     ctx.save();
-    // Trail: last positions sampled from a sine path are approximated by a
-    // short arc smear, cheap and readable.
-    for (let i = 5; i >= 1; i -= 1) {
-      const t = i * 0.045;
-      const px = x - Math.cos(this.time * 2 + i) * r * 0.9 * t * 14;
-      const py = y - Math.sin(this.time * 1.7 + i) * r * 0.9 * t * 14;
+    // Trail: exact past positions of the runner path, so the smear reads as
+    // motion instead of decoration.
+    const trail = view.trail || [];
+    for (let i = trail.length - 1; i >= 0; i -= 1) {
+      const point = trail[i];
+      const fade = (trail.length - i) / (trail.length + 1);
       ctx.beginPath();
-      ctx.arc(px, py, r * (1 - i * 0.1), 0, TAU);
-      ctx.fillStyle = rgba(tint, 0.05 * (6 - i));
+      ctx.arc(point.x, point.y, r * (0.45 + 0.45 * fade), 0, TAU);
+      ctx.fillStyle = rgba(tint, 0.10 * fade);
       ctx.fill();
     }
 

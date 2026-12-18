@@ -535,6 +535,9 @@ export class Session {
         surge: Boolean(this.drift.surge),
       });
       view.trackRatio = this.trackRatio();
+      view.trail = [1, 2, 3, 4, 5].map((step) =>
+        this.runnerPosition(Math.max(0, this.phaseElapsed - step * 42)),
+      );
     }
 
     return view;

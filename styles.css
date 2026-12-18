@@ -175,7 +175,7 @@ body {
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(200, 220, 245, 0.62);
+  color: rgba(205, 224, 248, 0.75);
   pointer-events: none;
   z-index: 4;
 }
