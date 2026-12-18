@@ -45,7 +45,15 @@ export class Renderer {
     this.shake = 0;
     this.flash = 0;
     this.time = 0;
-    this.stars = [];
+    // Rising embers: the "updraft" of the title, drifting upward behind the arena.
+    this.dust = Array.from({ length: 70 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.6 + Math.random() * 1.8,
+      speed: 0.012 + Math.random() * 0.05,
+      alpha: 0.12 + Math.random() * 0.35,
+      tint: Math.random() > 0.74 ? 'magenta' : 'cyan',
+    }));
     this.dpr = 1;
     this.viewport = { w: 1, h: 1, scale: 1, ox: 0, oy: 0 };
     this.resize();
@@ -203,12 +211,29 @@ export class Renderer {
     ctx.stroke();
     ctx.restore();
 
+    // Rising dust.
+    this.drawDust(w, h);
+
     // Vignette keeps focus in the middle where the action is.
     const vignette = ctx.createRadialGradient(w / 2, h / 2, h * 0.25, w / 2, h / 2, h * 0.95);
     vignette.addColorStop(0, 'rgba(0,0,0,0)');
     vignette.addColorStop(1, 'rgba(0,0,0,0.55)');
     ctx.fillStyle = vignette;
     ctx.fillRect(0, 0, w, h);
+  }
+
+  drawDust(w, h) {
+    const ctx = this.ctx;
+    ctx.save();
+    for (const mote of this.dust) {
+      const y = (((mote.y - this.time * mote.speed) % 1) + 1) % 1;
+      const x = mote.x * w + Math.sin(this.time * 0.6 + mote.y * 12) * 10;
+      ctx.beginPath();
+      ctx.arc(x, y * h, mote.r, 0, TAU);
+      ctx.fillStyle = rgba(mote.tint === 'magenta' ? COLORS.magenta : COLORS.cyan, mote.alpha * 0.6);
+      ctx.fill();
+    }
+    ctx.restore();
   }
 
   drawPulse(view) {

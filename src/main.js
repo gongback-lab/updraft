@@ -16,6 +16,7 @@ import {
   LEADERBOARD,
   PULSE,
   FLICK,
+  VERSION,
 } from './core/config.js';
 import { Leaderboard, sanitizeName, escapeHtml } from './core/leaderboard.js';
 import { formatAltitude, formatScore, multiplierFor, nextRankFor, rankFor } from './core/scoring.js';
@@ -425,7 +426,20 @@ function frame(now) {
     renderer.draw(idleView, dt, { showCrosshair: false });
   }
 
-  requestAnimationFrame(frame);
+  // Debug handle: lets the booth crew (or a judge) read the live session from the console.
+window.__updraft = {
+  version: VERSION,
+  get session() {
+    return state.session;
+  },
+  get mode() {
+    return state.mode;
+  },
+  board,
+  state,
+};
+
+requestAnimationFrame(frame);
 }
 
 function updateHud(view) {
@@ -588,4 +602,17 @@ if (BOT) {
   state.mode = 'attract';
   setTimeout(startGame, 400);
 }
+// Debug handle: lets the booth crew (or a judge) read the live session from the console.
+window.__updraft = {
+  version: VERSION,
+  get session() {
+    return state.session;
+  },
+  get mode() {
+    return state.mode;
+  },
+  board,
+  state,
+};
+
 requestAnimationFrame(frame);

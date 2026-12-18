@@ -125,7 +125,7 @@ body {
   border: 1px solid var(--panel-line);
   border-radius: 999px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .heat__fill {
@@ -144,9 +144,9 @@ body {
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.08em;
-  color: #041018;
+  color: #eaf2ff;
   font-weight: 700;
-  mix-blend-mode: overlay;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
 }
 
 .clock {
@@ -160,7 +160,7 @@ body {
 .clock__fill {
   height: 100%;
   width: 100%;
-  background: var(--ink);
+  background: linear-gradient(90deg, var(--cyan), #7b5cff);
   transform-origin: left center;
 }
 
