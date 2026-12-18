@@ -61,17 +61,19 @@ levels (40–100 runs each). Current output:
 
 ```
 TIER              MIN     P25  MEDIAN     P75     MAX  MEDIAN RANK
-first-timer      2708    4400    5272    6617    9829  CLIMBER
-casual           8985   11810   13649   15712   18563  RIDGELINE
-regular         16135   18795   21015   22613   27589  JETSTREAM
-sharp           18485   23756   26232   28652   31743  STRATOSPHERE
-pro             23524   28394   30116   32150   35206  NINTH SKY
+first-timer      2913    6131    7351    8837   12198  CLIMBER
+casual           9729   13001   14557   16427   18989  RIDGELINE
+regular         16617   19157   21291   22677   27818  JETSTREAM
+sharp           18112   23653   26131   28402   31199  STRATOSPHERE
+pro             23046   27638   29782   31628   34733  NINTH SKY
 ```
 
 Each skill tier's median lands on a different rank, which is what keeps the board legible:
 a first-timer is not embarrassed at the bottom of a 30,000-point table, and a strong player
 still has somewhere to climb. The phase medians are printed too, so re-tuning one phase
-cannot silently swallow the other two.
+cannot silently swallow the other two — a regular player currently splits 4,575 / 6,945 /
+9,463 across PULSE / FLICK / DRIFT (22 % / 33 % / 45 %), so no single discipline can carry a
+run.
 
 ## 5. Fairness: one seed for everyone
 

@@ -38,6 +38,7 @@ const els = {
   hudHeat: $('hud-heat'),
   hudMult: $('hud-mult'),
   hudClock: $('hud-clock'),
+  hudHint: $('hud-hint'),
   attract: $('screen-attract'),
   result: $('screen-result'),
   board: $('screen-board'),
@@ -384,8 +385,10 @@ function botInput(view) {
   } else {
     const runner = view.entities[0];
     if (runner) {
-      pointer.x = runner.x;
-      pointer.y = runner.y;
+      const session = state.session;
+      const lead = session ? session.runnerPosition(session.phaseElapsed + 24) : runner;
+      pointer.x = lead.x;
+      pointer.y = lead.y;
     }
   }
   return { pointer, taps };
@@ -453,6 +456,7 @@ function updateHud(view) {
   els.hudMult.textContent = `×${multiplierFor(view.heat).toFixed(2)}`;
   const ratio = view.state === 'phase' ? Math.max(0, Math.min(1, view.remainingMs / view.phase.durationMs)) : 0;
   els.hudClock.style.transform = `scaleX(${ratio})`;
+  if (els.hudHint.textContent !== view.phase.hint) els.hudHint.textContent = view.phase.hint;
 }
 
 let lastBannerPhase = null;

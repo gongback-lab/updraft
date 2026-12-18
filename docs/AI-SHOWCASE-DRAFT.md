@@ -48,7 +48,7 @@ Two concrete numbers from that harness, the first calibration run against the cu
 
 ```
 first run:  regular player median 27,207 → PULSE 2,800 / FLICK 11,953 / DRIFT 11,974
-now:        regular player median 21,015 → PULSE 4,521 /  FLICK 6,945 / DRIFT  9,290
+now:        regular player median 21,291 → PULSE 4,575 / FLICK  6,945 / DRIFT  9,463
 ```
 
 FLICK was paying almost twice what the other two phases did, which meant the "three

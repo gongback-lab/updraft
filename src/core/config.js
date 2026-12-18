@@ -109,15 +109,15 @@ export const FLICK = {
 };
 
 export const DRIFT = {
-  runnerRate: 0.062,
+  runnerRate: 0.065,
   tickMs: 120,
   surgeEveryMs: 3600,
   surgeMs: 1150,
-  speed: { start: 1.0, end: 1.55 },
+  speed: { start: 0.85, end: 1.18 },
   /** Runner path: two sine components, in arena fractions. */
-  path: { ax: 0.30, ay: 0.20, bx: 0.13, by: 0.10, periodA: 2600, periodB: 1100 },
+  path: { ax: 0.24, ay: 0.16, bx: 0.09, by: 0.07, periodA: 2600, periodB: 1100 },
   /* Scoring */
-  tickBase: 12,
+  tickBase: 10,
   surgeRate: 2,
   onHeat: 2,
   offHeat: -3,
@@ -137,10 +137,10 @@ export const LEADERBOARD = {
 
 export const RANKS = [
   { key: 'ground', label: 'GROUND CREW', min: 0, color: '#7b8ba3' },
-  { key: 'climber', label: 'CLIMBER', min: 4000, color: '#4dd6a8' },
-  { key: 'ridgeline', label: 'RIDGELINE', min: 9000, color: '#4db8ff' },
-  { key: 'jetstream', label: 'JETSTREAM', min: 15000, color: '#9a7bff' },
-  { key: 'stratos', label: 'STRATOSPHERE', min: 22000, color: '#ff7bd0' },
+  { key: 'climber', label: 'CLIMBER', min: 5000, color: '#4dd6a8' },
+  { key: 'ridgeline', label: 'RIDGELINE', min: 11000, color: '#4db8ff' },
+  { key: 'jetstream', label: 'JETSTREAM', min: 17000, color: '#9a7bff' },
+  { key: 'stratos', label: 'STRATOSPHERE', min: 23000, color: '#ff7bd0' },
   { key: 'ninth', label: 'NINTH SKY', min: 29000, color: '#ffd166' },
 ];
 
