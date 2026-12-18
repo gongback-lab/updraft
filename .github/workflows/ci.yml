@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Simulation + static checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Unit tests (scoring, session, rng, leaderboard)
+        run: npm test
+
+      - name: Static asset checks
+        run: npm run smoke
+
+      - name: Difficulty calibration report
+        run: node tools/calibrate.mjs 20 | tee calibration.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calibration
+          path: calibration.txt
+          if-no-files-found: warn
