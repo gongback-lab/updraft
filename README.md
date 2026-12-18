@@ -7,7 +7,7 @@ Three disciplines, one run, one local leaderboard: reaction with trigger discipl
 No install, no account, no network — open the page, tap PLAY, and a fan is playing
 in under two seconds.
 
-- **Play:** `index.html` (or the GitHub Pages link) — keyboard, mouse or touch.
+- **Play:** https://gongback-lab.github.io/updraft/ — keyboard, mouse or touch.
 - **Kiosk:** `?kiosk=1` — attract loop, auto-reset between players.
 - **Second screen:** `?screen=board` — a live leaderboard for the booth monitor.
 - **Tests:** `npm test` (simulation, scoring, leaderboard) and `npm run smoke` (static assets).
@@ -15,6 +15,17 @@ in under two seconds.
 Full documentation lives in [`docs/`](docs/): the [methodology](docs/METHODOLOGY.md),
 the [tooling notes](docs/TOOLING.md), the [submission text](docs/SUBMISSION.md) and the
 [demo script](docs/DEMO-SCRIPT.md).
+
+## Screens
+
+| | |
+| --- | --- |
+| ![Attract](docs/screenshots/01-attract.png) | ![PULSE](docs/screenshots/02-pulse-hold-trap.png) |
+| Attract loop — one button, today's best | PULSE — a HOLD trap; tapping it costs you |
+| ![FLICK](docs/screenshots/04-flick-target.png) | ![DRIFT](docs/screenshots/05-drift-surge.png) |
+| FLICK — blue pays, gold pays triple, shield costs | DRIFT — a surge burst doubles every tick |
+| ![Result](docs/screenshots/06-result.png) | ![Leaderboard](docs/screenshots/07-leaderboard.png) |
+| Result — altitude, rank, per-phase split | Second screen — live board, offline |
 
 ## Run it locally
 

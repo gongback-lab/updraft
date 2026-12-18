@@ -479,6 +479,7 @@ body {
 }
 
 .bar__track {
+  display: block;
   height: 8px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
@@ -486,6 +487,7 @@ body {
 }
 
 .bar__fill {
+  display: block;
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #2b7bff, var(--cyan));
