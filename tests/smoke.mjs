@@ -49,7 +49,7 @@ for (const id of [
   check(`index.html exposes #${id}`, html.includes(`id="${id}"`));
 }
 
-const moduleRefs = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css|svg))"/g)].map((match) => match[1]);
+const moduleRefs = [...html.matchAll(/(?:src|href)="([^"?]+\.(?:js|css|svg))(?:\?[^"]*)?"/g)].map((match) => match[1]);
 check('index.html references at least one module and one stylesheet', moduleRefs.length >= 3, moduleRefs.join(', '));
 
 for (const ref of moduleRefs) {
