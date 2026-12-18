@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070f" />
+    <title>UPDRAFT — 75-second skill gauntlet</title>
+    <meta
+      name="description"
+      content="UPDRAFT is a 75-second esports skill gauntlet for event booths: reaction, flick aim and tracking, scored into one local leaderboard that works without Wi-Fi."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app" data-screen="attract">
+      <canvas id="stage"></canvas>
+
+      <header class="hud is-hidden" id="hud">
+        <div class="hud__phase">
+          <span class="hud__label" id="hud-phase">PULSE</span>
+          <span class="hud__sub" id="hud-sub">Reaction · Trigger discipline</span>
+        </div>
+        <div class="hud__score">
+          <span id="hud-score">0</span><span class="hud__unit">PTS</span>
+        </div>
+        <div class="hud__meta">
+          <div class="heat" title="HEAT — consecutive good actions raise the multiplier">
+            <div class="heat__fill" id="hud-heat"></div>
+            <span class="heat__mult" id="hud-mult">×1.00</span>
+          </div>
+          <div class="clock"><div class="clock__fill" id="hud-clock"></div></div>
+        </div>
+      </header>
+
+      <!-- Attract loop ---------------------------------------------------- -->
+      <section class="screen screen--attract" id="screen-attract">
+        <div class="attract__inner">
+          <p class="eyebrow">BOOTH MINI-GAME · THREE DISCIPLINES</p>
+          <h1 class="wordmark">UPDRAFT</h1>
+          <p class="tagline">
+            Seventy-five seconds. Reaction, flick aim, tracking.<br class="br-wide" />
+            Climb the board before the line moves on.
+          </p>
+
+          <ol class="disciplines">
+            <li>
+              <span class="disciplines__idx">01</span>
+              <span class="disciplines__name">PULSE</span>
+              <span class="disciplines__desc">Tap the lock. Hold the trap.</span>
+            </li>
+            <li>
+              <span class="disciplines__idx">02</span>
+              <span class="disciplines__name">FLICK</span>
+              <span class="disciplines__desc">Gold pays triple. Shields cost.</span>
+            </li>
+            <li>
+              <span class="disciplines__idx">03</span>
+              <span class="disciplines__name">DRIFT</span>
+              <span class="disciplines__desc">Stay glued through the surge.</span>
+            </li>
+          </ol>
+
+          <div class="cta-row">
+            <button class="btn btn--primary" id="btn-play" type="button">
+              PLAY
+              <span class="btn__hint">tap · click · space</span>
+            </button>
+            <button class="btn btn--ghost" id="btn-board" type="button">LEADERBOARD</button>
+          </div>
+
+          <div class="attract__footer">
+            <div class="chip" id="chip-daily">
+              <span class="chip__k">TODAY'S BEST</span>
+              <span class="chip__v" id="chip-daily-value">—</span>
+            </div>
+            <div class="chip">
+              <span class="chip__k">ALL-TIME</span>
+              <span class="chip__v" id="chip-alltime-value">—</span>
+            </div>
+            <p class="keys">Arrows to aim · Space to fire · M to mute · R to restart</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result ---------------------------------------------------------- -->
+      <section class="screen screen--result is-hidden" id="screen-result">
+        <div class="panel">
+          <p class="eyebrow" id="result-eyebrow">RUN COMPLETE</p>
+          <div class="result__headline">
+            <div>
+              <div class="result__altitude" id="result-altitude">0 m</div>
+              <div class="result__rank" id="result-rank">GROUND CREW</div>
+            </div>
+            <div class="result__score">
+              <div class="result__score-value" id="result-score">0</div>
+              <div class="result__score-label">POINTS · PEAK HEAT <span id="result-heat">0</span></div>
+            </div>
+          </div>
+
+          <div class="bars" id="result-bars"></div>
+
+          <p class="result__note" id="result-note"></p>
+
+          <form class="save" id="save-form" autocomplete="off">
+            <label class="save__label" for="name-input">NAME FOR THE BOARD</label>
+            <div class="save__row">
+              <input
+                class="save__input"
+                id="name-input"
+                name="name"
+                type="text"
+                maxlength="12"
+                inputmode="text"
+                placeholder="PLAYER"
+                spellcheck="false"
+              />
+              <button class="btn btn--primary btn--compact" id="btn-save" type="submit">SAVE</button>
+            </div>
+            <p class="save__status" id="save-status" role="status"></p>
+          </form>
+
+          <div class="cta-row cta-row--tight">
+            <button class="btn btn--primary" id="btn-again" type="button">PLAY AGAIN</button>
+            <button class="btn btn--ghost" id="btn-result-board" type="button">LEADERBOARD</button>
+          </div>
+          <p class="kiosk-note is-hidden" id="kiosk-note">Next player in <span id="kiosk-countdown">12</span>s</p>
+        </div>
+      </section>
+
+      <!-- Leaderboard ----------------------------------------------------- -->
+      <section class="screen screen--board is-hidden" id="screen-board">
+        <div class="panel panel--board">
+          <div class="board__head">
+            <div>
+              <p class="eyebrow">LOCAL LEADERBOARD · OFFLINE</p>
+              <h2 class="board__title">HIGH SCORES</h2>
+            </div>
+            <div class="board__chips">
+              <div class="chip chip--sm">
+                <span class="chip__k">TODAY</span>
+                <span class="chip__v" id="board-daily">—</span>
+              </div>
+              <div class="chip chip--sm">
+                <span class="chip__k">PLAYERS</span>
+                <span class="chip__v" id="board-count">0</span>
+              </div>
+            </div>
+          </div>
+
+          <table class="board">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">NAME</th>
+                <th scope="col">SCORE</th>
+                <th scope="col">ALTITUDE</th>
+                <th scope="col">RANK</th>
+              </tr>
+            </thead>
+            <tbody id="board-body"></tbody>
+          </table>
+          <p class="board__empty" id="board-empty">No runs yet — be the first name on the wall.</p>
+
+          <div class="cta-row cta-row--tight">
+            <button class="btn btn--primary" id="btn-board-play" type="button">PLAY</button>
+            <button class="btn btn--ghost" id="btn-board-back" type="button">BACK</button>
+          </div>
+          <p class="keys keys--dim">
+            Second monitor: open <code id="board-url">?screen=board</code> in a new window — it updates live.
+          </p>
+        </div>
+      </section>
+
+      <div class="banner is-hidden" id="banner" aria-live="polite"></div>
+      <div class="toast is-hidden" id="toast"></div>
+    </div>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

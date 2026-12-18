@@ -1,0 +1,18 @@
+{
+  "name": "updraft",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 75-second esports skill gauntlet for event booths: reaction, flick aim and tracking against one offline local leaderboard.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["web-game", "canvas", "esports", "booth", "kiosk", "aim-trainer"],
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/",
+    "test:watch": "node --test --watch tests/",
+    "smoke": "node tests/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
