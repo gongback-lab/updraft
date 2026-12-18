@@ -421,7 +421,8 @@ function frame(now) {
       finishRun(view.result);
     }
   } else {
-    const arena = arenaForViewport();
+    // Idle: the backdrop fills the window instead of the letterboxed playfield.
+    const arena = { w: renderer.viewport.w, h: renderer.viewport.h };
     const idleView = {
       state: 'idle',
       phase: PHASES[0],

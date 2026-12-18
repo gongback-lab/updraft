@@ -161,7 +161,7 @@ export class Renderer {
 
     ctx.restore();
 
-    this.drawFrameEdges(scale, ox, oy, view);
+    if (view.state !== 'idle') this.drawFrameEdges(scale, ox, oy, view);
 
     if (this.flash > 0) {
       ctx.fillStyle = `rgba(255, 90, 120, ${this.flash * 0.5})`;
