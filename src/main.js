@@ -159,7 +159,9 @@ function startGame() {
   const seed = FORCED_SEED !== null && Number.isFinite(FORCED_SEED)
     ? FORCED_SEED
     : (Date.now() ^ (Math.random() * 0xffffffff)) >>> 0;
-  state.session = new Session({ seed, arena: arenaForViewport(), countdown: true });
+  const arena = arenaForViewport();
+  state.session = new Session({ seed, arena, countdown: true });
+  state.input.pointer = { x: arena.w / 2, y: arena.h / 2 };
   state.lastTickSecond = 0;
   state.input.taps.length = 0;
   state.mode = 'play';
