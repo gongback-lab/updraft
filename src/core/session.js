@@ -283,7 +283,8 @@ export class Session {
     const kind = this.random() < lerp(PULSE.hazardChance.start, PULSE.hazardChance.end, crawl)
       ? 'hazard'
       : 'strike';
-    const margin = core * PULSE.ringOuter * 0.62;
+    // Keep the whole collapsing ring inside the playfield, not just the core.
+    const margin = core * PULSE.ringOuter + 4;
     return {
       kind,
       core,
