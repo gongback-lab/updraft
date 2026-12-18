@@ -461,6 +461,14 @@ window.__updraft = {
   board,
   state,
   submitScore,
+  /** Jump to a phase (0-2) — used to set up previews and screenshots. */
+  skipTo(index) {
+    const session = state.session;
+    if (!session || !Number.isInteger(index)) return false;
+    const target = Math.max(0, Math.min(PHASES.length - 1, index));
+    session.beginPhase(target);
+    return session.phaseIndex === target;
+  },
   clearBoard() {
     board.clear();
     broadcast();
@@ -659,6 +667,14 @@ window.__updraft = {
   board,
   state,
   submitScore,
+  /** Jump to a phase (0-2) — used to set up previews and screenshots. */
+  skipTo(index) {
+    const session = state.session;
+    if (!session || !Number.isInteger(index)) return false;
+    const target = Math.max(0, Math.min(PHASES.length - 1, index));
+    session.beginPhase(target);
+    return session.phaseIndex === target;
+  },
   clearBoard() {
     board.clear();
     broadcast();
