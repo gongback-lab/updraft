@@ -628,8 +628,9 @@ renderer.resize();
 refreshChips();
 renderBoard();
 if (BOARD_ONLY) {
+  els.app.classList.add('is-display');
   goBoard();
-  $('btn-board-play').classList.toggle('is-hidden', false);
+  $('btn-board-play').classList.add('is-hidden');
   $('btn-board-back').classList.add('is-hidden');
 } else if (KIOSK) {
   showAttract();
