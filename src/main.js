@@ -65,6 +65,9 @@ const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('
 /* ------------------------------------------------------------------ utils */
 
 function arenaForViewport() {
+  const forced = params.get('layout');
+  if (forced === 'portrait') return ARENA.portrait;
+  if (forced === 'landscape') return ARENA.landscape;
   const portrait = window.innerHeight > window.innerWidth * 1.05;
   return portrait ? ARENA.portrait : ARENA.landscape;
 }
